@@ -1,0 +1,33 @@
+name: build-image
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate entrypoint + generated Xray config
+        run: |
+          bash -n entrypoint.sh
+          sudo apt-get update && sudo apt-get install -y jq
+          CHAIN_UUID=00000000-0000-4000-8000-000000000000 TOKYO_SOCKS_USER=placeholder TOKYO_SOCKS_PASS=placeholder GEN_ONLY=1 XRAY_CONFIG_OUT=/tmp/xray.json bash entrypoint.sh
+          jq empty /tmp/xray.json
+      - uses: docker/setup-buildx-action@v3
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/altare-sg-chain:latest
+            ghcr.io/${{ github.repository_owner }}/altare-sg-chain:${{ github.sha }}
