@@ -1,0 +1,18 @@
+# Clash / Mihomo snippet: Lantian HK front -> Altare SG -> Tokyo home.
+# Replace <CHAIN_UUID> with the same UUID set in Altare env CHAIN_UUID.
+# The "香港入口" group must already exist in the subscription
+# (Lantian HK nodes, url-test). No airport credentials in this file.
+proxies:
+  - name: 日本家宽-新加坡线
+    type: vless
+    server: ai.fafa888.uk
+    port: 443
+    uuid: <CHAIN_UUID>
+    network: ws
+    tls: true
+    servername: ai.fafa888.uk
+    ws-opts:
+      path: /jpws
+      headers:
+        Host: ai.fafa888.uk
+    dialer-proxy: 香港入口

@@ -1,0 +1,23 @@
+# Caddy reverse proxy for Altare SG chain test.
+# APP_PORT is exported by entrypoint.sh (Altare-injected PORT, default 3000).
+# CHAIN_WS_PATH must match the Xray WS path (default /jpws).
+{
+	auto_https off
+	admin off
+}
+
+:{$APP_PORT:3000} {
+	# Chain node: VLESS over WebSocket -> Xray inbound.
+	# Caddy handles the WS upgrade automatically.
+	handle {$CHAIN_WS_PATH:/jpws}* {
+		reverse_proxy 127.0.0.1:10000
+	}
+
+	# Everything else -> New API relay.
+	# flush_interval -1 keeps SSE streaming (chat completions) unbuffered.
+	handle {
+		reverse_proxy 127.0.0.1:3001 {
+			flush_interval -1
+		}
+	}
+}

@@ -1,0 +1,4 @@
+# Never commit real credentials / generated configs
+.env
+*.env
+xray.json

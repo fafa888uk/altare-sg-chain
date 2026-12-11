@@ -1,0 +1,7 @@
+Replace <CHAIN_UUID> with the UUID set in Altare env CHAIN_UUID.
+Direct (no HK front, server-preset only):
+vless://<CHAIN_UUID>@ai.fafa888.uk:443?encryption=none&security=tls&type=ws&host=ai.fafa888.uk&path=%2Fjpws#SG-Tokyo-Test
+
+With Lantian HK front: Shadowrocket cannot preset the chain in a
+subscription; import the link, then set "代理通过" (proxy via) to a
+Lantian HK node manually once. Clash: use clash-chain-snippet.yaml.
