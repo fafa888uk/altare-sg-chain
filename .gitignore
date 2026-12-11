@@ -2,3 +2,4 @@
 .env
 *.env
 xray.json
+.github/workflows/
